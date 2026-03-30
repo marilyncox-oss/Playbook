@@ -1,5 +1,11 @@
-const CACHE = 'playbook-v1';
-const ASSETS = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
+const CACHE = 'playbook-v2';
+const ASSETS = [
+  '/playbook/',
+  '/playbook/index.html',
+  '/playbook/manifest.json',
+  '/playbook/icon-192.png',
+  '/playbook/icon-512.png'
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
@@ -21,7 +27,7 @@ self.addEventListener('fetch', e => {
         const clone = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, clone));
         return res;
-      }).catch(() => caches.match('/index.html'));
+      }).catch(() => caches.match('/playbook/index.html'));
     })
   );
 });
